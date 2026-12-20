@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA MART - Admin Panel</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  background:#080b14;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+.container{max-width:1100px;margin:auto}
+header{text-align:center;padding:20px}
+header h1{color:#e4bd55;letter-spacing:4px}
+.panel{
+  background:#121a2a;
+  border:1px solid #665321;
+  border-radius:14px;
+  padding:20px;
+  margin:20px 0;
+}
+h2{color:#e4bd55}
+input,select{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  border-radius:7px;
+  border:1px solid #46516a;
+  background:#080e19;
+  color:white;
+}
+button{
+  padding:12px 18px;
+  margin:5px;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.gold{background:#e4bd55;color:#111}
+.blue{background:#1673b9;color:white}
+.red{background:#bd2929;color:white}
+.gray{background:#37445b;color:white}
+.hidden{display:none!important}
+.status{color:#f3d77e;overflow-wrap:anywhere}
+.product{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:15px;
+  padding:14px;
+  border:1px solid #46516a;
+  border-radius:10px;
+  margin:12px 0;
+}
+.product img{
+  width:85px;height:85px;
+  object-fit:cover;border-radius:8px;
+}
+.info{flex:1;min-width:180px}
+.info h3{color:#f3d77e}
+.info p{font-size:13px;color:#ccc;overflow-wrap:anywhere}
+.logout{float:right}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>SA MART</h1>
+  <p>Golden Royal Admin Dashboard</p>
+</header>
+
+<section id="loginBox" class="panel">
+  <h2>Admin Login</h2>
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="Admin Email" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button class="gold" type="submit">Login</button>
+  </form>
+  <p id="loginStatus" class="status"></p>
+</section>
+
+<main id="dashboard" class="hidden">
+
+  <button id="logoutBtn" class="red logout">Logout</button>
+
+  <section class="panel">
+    <h2 id="formHeading">Add New Product</h2>
+
+    <form id="productForm">
+      <input type="hidden" id="editId">
+
+      <input id="name" placeholder="Product Name" required>
+      <input id="image" type="url" placeholder="Image URL" required>
+
+      <select id="category" required>
+        <option value="">Select Category</option>
+        <option>Electronics</option>
+        <option>Fashion</option>
+        <option>Home & Kitchen</option>
+        <option>Beauty</option>
+        <option>Grocery</option>
+        <option>Sports</option>
+        <option>Toys</option>
+        <option>Other</option>
+      </select>
+
+      <input id="originalPrice" type="number" min="0.01" step="0.01"
+        placeholder="Original Price" required>
+
+      <input id="price" type="number" min="0" step="0.01"
+        placeholder="Selling Price" required>
+
+      <select id="marketplace" required>
+        <option value="">Select Marketplace</option>
+        <option>Amazon</option>
+        <option>Flipkart</option>
+        <option>Myntra</option>
+        <option>Other</option>
+      </select>
+
+      <input id="affiliateLink" type="url"
+        placeholder="Affiliate Link" required>
+
+      <select id="availability">
+        <option>In Stock</option>
+        <option>Out of Stock</option>
+      </select>
+
+      <select id="active">
+        <option value="true">Publish</option>
+        <option value="false">Hide</option>
+      </select>
+
+      <button id="saveBtn" class="gold" type="submit">Save Product</button>
+      <button id="cancelBtn" class="gray hidden" type="button">Cancel Edit</button>
+    </form>
+
+    <p id="productStatus" class="status"></p>
+  </section>
+
+  <section class="panel">
+    <h2>All Products</h2>
+    <button id="refreshBtn" class="gray">Refresh</button>
+    <p id="listStatus" class="status"></p>
+    <div id="productList">Loading...</div>
+  </section>
+
+</main>
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  doc,
+  updateDoc,
+  deleteDoc,
+  serverTimestamp,
+  getDoc,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+// FIREBASE CONFIG
+const firebaseConfig = {
+  apiKey: "AIzaSyD4baISJDf7SdkENkJvOMytIcbaZ2aOnds",
+  authDomain: "sa-mart-9ef73.firebaseapp.com",
+  projectId: "sa-mart-9ef73",
+  storageBucket: "sa-mart-9ef73.firebasestorage.app",
+  messagingSenderId: "966347539834",
+  appId: "1:966347539834:web:a0fee0d0212e0535f442c3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let adminUser = null;
+
+function validURL(value){
+  try{
+    const u = new URL(value);
+    return u.protocol === "https:" || u.protocol === "http:";
+  }catch{
+    return false;
+  }
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+async function isAdmin(user){
+  const snap = await getDoc(doc(db,"admins",user.uid));
+  return snap.exists() && snap.data().role === "admin";
+}
+
+// LOGIN
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  $("loginStatus").textContent = "Logging in...";
+
+  try{
+    const result = await signInWithEmailAndPassword(
+      auth,$("email").value.trim(),$("password").value
+    );
+    if(!(await isAdmin(result.user))){
+      await signOut(auth);
+      $("loginStatus").textContent = "Admin permission not found.";
+    }
+  }catch(error){
+    $("loginStatus").textContent = error.message;
+  }
+});
+
+// AUTH CHECK
+onAuthStateChanged(auth,async user=>{
+  if(!user){
+    adminUser = null;
+    $("loginBox").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    return;
+  }
+
+  try{
+    if(!(await isAdmin(user))){
+      await signOut(auth);
+      $("loginStatus").textContent = "Unauthorized account.";
+      return;
+    }
+
+    adminUser = user;
+    $("loginBox").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    await loadProducts();
+  }catch(error){
+    $("loginStatus").textContent = error.message;
+    await signOut(auth);
+  }
+});
+
+// LOGOUT
+$("logoutBtn").addEventListener("click",async()=>{
+  await signOut(auth);
+});
+
+// RESET FORM
+function resetForm(){
+  $("productForm").reset();
+  $("editId").value = "";
+  $("formHeading").textContent = "Add New Product";
+  $("saveBtn").textContent = "Save Product";
+  $("cancelBtn").classList.add("hidden");
+  $("active").value = "true";
+}
+$("cancelBtn").addEventListener("click",resetForm);
+
+// SAVE / UPDATE
+$("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  if(!adminUser) return;
+
+  const name = $("name").value.trim();
+  const image = $("image").value.trim();
+  const category = $("category").value;
+  const originalPrice = Number($("originalPrice").value);
+  const price = Number($("price").value);
+  const marketplace = $("marketplace").value;
+  const affiliateLink = $("affiliateLink").value.trim();
+
+  if(!validURL(image) || !validURL(affiliateLink)){
+    $("productStatus").textContent = "Enter valid image and affiliate URLs.";
+    return;
+  }
+
+  if(!Number.isFinite(originalPrice) || !Number.isFinite(price) ||
+     originalPrice <= 0 || price < 0 || price > originalPrice){
+    $("productStatus").textContent = "Check the product prices.";
+    return;
+  }
+
+  const data = {
+    name,image,category,originalPrice,price,
+    discount:Math.round((originalPrice-price)/originalPrice*100),
+    marketplace,affiliateLink,
+    availability:$("availability").value,
+    isActive:$("active").value === "true",
+    updatedAt:serverTimestamp()
+  };
+
+  $("saveBtn").disabled = true;
+  $("productStatus").textContent = "Saving...";
+
+  try{
+    if($("editId").value){
+      await updateDoc(doc(db,"products",$("editId").value),data);
+      $("productStatus").textContent = "Product updated!";
+    }else{
+      await addDoc(collection(db,"products"),{
+        ...data,createdAt:serverTimestamp()
+      });
+      $("productStatus").textContent = "Product added!";
+    }
+
+    resetForm();
+    await loadProducts();
+  }catch(error){
+    $("productStatus").textContent = error.message;
+  }finally{
+    $("saveBtn").disabled = false;
+  }
+});
+
+// LOAD PRODUCTS
+async function loadProducts(){
+  $("productList").textContent = "Loading products...";
+
+  try{
+    const q = query(collection(db,"products"),orderBy("createdAt","desc"));
+    const result = await getDocs(q);
+
+    if(result.empty){
+      $("productList").textContent = "No products found.";
+      return;
+    }
+
+    $("productList").innerHTML = "";
+
+    result.forEach(item=>{
+      const p = item.data();
+      const id = item.id;
+
+      const card = document.createElement("div");
+      card.className = "product";
+
+      card.innerHTML = `
+        <img src="${escapeHTML(p.image || "")}"
+             alt="${escapeHTML(p.name || "Product")}">
+
+        <div class="info">
+          <h3>${escapeHTML(p.name || "")}</h3>
+          <p>Category: ${escapeHTML(p.category || "")}</p>
+          <p>Price: ₹${escapeHTML(p.price ?? 0)}</p>
+          <p>Discount: ${escapeHTML(p.discount ?? 0)}%</p>
+          <p>Marketplace: ${escapeHTML(p.marketplace || "")}</p>
+          <p>Status: ${p.isActive ? "Published" : "Hidden"}</p>
+        </div>
+
+        <div>
+          <button class="blue" data-edit>Edit</button>
+          <button class="red" data-delete>Delete</button>
+        </div>
+      `;
+
+      card.querySelector("[data-edit]").addEventListener("click",()=>{
+        $("editId").value = id;
+        $("name").value = p.name || "";
+        $("image").value = p.image || "";
+        $("category").value = p.category || "";
+        $("originalPrice").value = p.originalPrice ?? "";
+        $("price").value = p.price ?? "";
+        $("marketplace").value = p.marketplace || "";
+        $("affiliateLink").value = p.affiliateLink || "";
+        $("availability").value = p.availability || "In Stock";
+        $("active").value = String(p.isActive !== false);
+
+        $("formHeading").textContent = "Edit Product";
+        $("saveBtn").textContent = "Update Product";
+        $("cancelBtn").classList.remove("hidden");
+        window.scrollTo({top:0,behavior:"smooth"});
+      });
+
+      card.querySelector("[data-delete]").addEventListener("click",async()=>{
+        if(!confirm("Delete this product?")) return;
+        try{
+          await deleteDoc(doc(db,"products",id));
+          $("productStatus").textContent = "Product deleted.";
+          if($("editId").value === id) resetForm();
+          await loadProducts();
+        }catch(error){
+          $("productStatus").textContent = error.message;
+        }
+      });
+
+      $("productList").appendChild(card);
+    });
+
+  }catch(error){
+    $("productList").textContent = "Error: " + error.message;
+  }
+}
+
+$("refreshBtn").addEventListener("click",loadProducts);
+
+</script>
+</body>
+</html>

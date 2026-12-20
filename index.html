@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SA MART | Luxury Shopping</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+:root{
+ --gold:#e7c36b;
+ --gold-light:#ffe9a7;
+ --gold-dark:#9e7228;
+ --black:#080806;
+ --panel:#15140f;
+ --white:#fff;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--black);
+ color:white;
+ font-family:Arial,Helvetica,sans-serif;
+ overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+
+button,select,input{font:inherit}
+
+/* ANNOUNCEMENT */
+
+.announcement{
+ background:linear-gradient(90deg,#8d6320,#e8c779,#8d6320);
+ color:#160f06;
+ text-align:center;
+ padding:9px;
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+/* HEADER */
+
+header{
+ position:sticky;
+ top:0;
+ z-index:1000;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:25px;
+ padding:17px 6%;
+ background:rgba(8,8,6,.96);
+ border-bottom:1px solid #b18a43;
+ backdrop-filter:blur(15px);
+}
+
+.logo{
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:2px;
+ color:var(--gold);
+ text-shadow:0 0 15px #d9a94766;
+ white-space:nowrap;
+}
+
+.logo span{color:white}
+
+.search{
+ display:flex;
+ flex:1;
+ max-width:430px;
+ border:1px solid #b58c45;
+ border-radius:30px;
+ overflow:hidden;
+ background:#17150f;
+}
+
+.search input{
+ width:100%;
+ min-width:0;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:white;
+ padding:13px 18px;
+ font-size:13px;
+}
+
+.search button{
+ border:0;
+ padding:12px 21px;
+ background:linear-gradient(135deg,#ffe6a0,#bc8b35);
+ color:#15100a;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+nav{
+ display:flex;
+ align-items:center;
+ gap:23px;
+}
+
+nav a{
+ color:#e9e1cf;
+ font-size:12px;
+ font-weight:bold;
+ transition:.3s;
+}
+
+nav a:hover{color:var(--gold)}
+
+/* HERO */
+
+.hero{
+ min-height:600px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ padding:65px 7%;
+ overflow:hidden;
+
+ background:
+ linear-gradient(
+  90deg,
+  rgba(5,5,4,.98) 0%,
+  rgba(5,5,4,.85) 36%,
+  rgba(5,5,4,.34) 75%,
+  rgba(5,5,4,.38) 100%
+ ),
+ url("assets/indiagate-hero.png.png")
+ center 45%/cover no-repeat;
+}
+
+.hero::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ radial-gradient(
+  circle at 72% 48%,
+  rgba(240,190,87,.18),
+  transparent 40%
+ );
+ pointer-events:none;
+}
+
+.hero::after{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border:1px solid rgba(225,184,100,.2);
+ pointer-events:none;
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:610px;
+}
+
+.hero-tag{
+ display:inline-block;
+ color:var(--gold);
+ border:1px solid #b58a42;
+ border-radius:30px;
+ padding:10px 20px;
+ font-size:10px;
+ letter-spacing:3px;
+ margin-bottom:27px;
+ background:#090806aa;
+}
+
+.hero h1{
+ font-size:clamp(45px,6vw,76px);
+ line-height:1.1;
+ font-weight:900;
+ letter-spacing:-2px;
+}
+
+.hero h1 span{
+ display:block;
+ color:var(--gold);
+ text-shadow:0 0 25px #d6a84d55;
+}
+
+.hero p{
+ max-width:460px;
+ margin-top:22px;
+ line-height:1.9;
+ color:#e0d9ca;
+ font-size:14px;
+}
+
+.hero-button{
+ display:inline-flex;
+ align-items:center;
+ gap:15px;
+ margin-top:30px;
+ padding:16px 27px;
+ background:linear-gradient(
+  135deg,
+  #fff0b6,
+  #d8ad55,
+  #9d6c22
+ );
+ color:#161008;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:1px;
+ border-radius:4px;
+ box-shadow:0 7px 25px #c0923b55;
+ transition:.3s;
+}
+
+.hero-button:hover{
+ transform:translateY(-5px);
+ box-shadow:0 12px 35px #e3bd6c88;
+}
+
+/* LUXURY BENEFITS */
+
+.benefits{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ padding:23px 7%;
+ gap:15px;
+ background:#11100c;
+ border-top:1px solid #55401f;
+ border-bottom:1px solid #55401f;
+}
+
+.benefit{
+ text-align:center;
+ padding:12px;
+}
+
+.benefit strong{
+ display:block;
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:1px;
+ margin-bottom:7px;
+}
+
+.benefit small{
+ color:#aaa18e;
+ font-size:11px;
+}
+
+/* SECTION */
+
+.section{
+ padding:75px 6%;
+}
+
+.section-title{
+ text-align:center;
+ margin-bottom:12px;
+ font-size:29px;
+ color:var(--gold);
+ letter-spacing:2px;
+}
+
+.section-subtitle{
+ text-align:center;
+ color:#a69c87;
+ font-size:12px;
+ margin-bottom:40px;
+}
+
+/* CATEGORIES */
+
+.categories{
+ display:grid;
+ grid-template-columns:repeat(6,1fr);
+ gap:18px;
+}
+
+.category{
+ position:relative;
+ min-height:155px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:15px;
+ background:linear-gradient(145deg,#292319,#100f0b);
+ border:1px solid #72552c;
+ border-radius:12px;
+ cursor:pointer;
+ box-shadow:
+ 0 10px 20px #0009,
+ inset 0 1px 0 #ffffff16;
+ transition:.35s;
+}
+
+.category::before{
+ content:"";
+ position:absolute;
+ inset:5px;
+ border:1px solid #b38c4733;
+ border-radius:8px;
+ pointer-events:none;
+}
+
+.category:hover,
+.category.active{
+ transform:translateY(-9px);
+ border-color:var(--gold);
+ background:linear-gradient(145deg,#54401f,#151109);
+ box-shadow:
+ 0 15px 30px #000,
+ 0 0 22px #d4a84b44;
+}
+
+.category-icon{
+ font-size:37px;
+ filter:drop-shadow(0 7px 5px #000);
+}
+
+.category strong{
+ color:var(--gold-light);
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+/* FEATURED PRODUCTS */
+
+.products-section{
+ background:
+ radial-gradient(ellipse at top,#211a0d,#080806 65%);
+}
+
+.toolbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ margin-bottom:30px;
+}
+
+.toolbar h2{
+ color:var(--gold);
+ font-size:23px;
+ letter-spacing:1px;
+}
+
+.toolbar select{
+ background:#17140e;
+ color:var(--gold);
+ border:1px solid #9e783c;
+ border-radius:5px;
+ padding:12px 15px;
+ outline:none;
+}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:22px;
+}
+
+.product{
+ position:relative;
+ background:linear-gradient(145deg,#242017,#100f0b);
+ border:1px solid #574323;
+ border-radius:12px;
+ overflow:hidden;
+ transition:.35s;
+ box-shadow:0 8px 22px #0008;
+}
+
+.product:hover{
+ transform:translateY(-10px);
+ border-color:var(--gold);
+ box-shadow:0 15px 35px #d4a94c22;
+}
+
+.product-image{
+ height:210px;
+ background:linear-gradient(145deg,#30291c,#13120e);
+ overflow:hidden;
+}
+
+.product img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ padding:15px;
+ transition:.5s;
+}
+
+.product:hover img{
+ transform:scale(1.09);
+}
+
+.product-info{
+ padding:18px;
+}
+
+.category-label{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2px;
+ margin-bottom:10px;
+}
+
+.product h3{
+ font-size:15px;
+ margin-bottom:13px;
+}
+
+.price{
+ color:#f2d58d;
+ font-weight:bold;
+ font-size:13px;
+ margin-bottom:15px;
+}
+
+.deal{
+ display:block;
+ padding:13px;
+ text-align:center;
+ color:#171006;
+ background:linear-gradient(135deg,#f9e7a6,#bb8730);
+ border-radius:4px;
+ font-weight:900;
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+.deal.disabled{
+ opacity:.65;
+ cursor:not-allowed;
+}
+
+.empty{
+ grid-column:1/-1;
+ padding:40px;
+ background:#19160f;
+ border:1px solid #80632e;
+ text-align:center;
+ border-radius:10px;
+}
+
+/* FOOTER */
+
+footer{
+ background:#050504;
+ border-top:1px solid #84632c;
+ padding:50px 6% 25px;
+ text-align:center;
+}
+
+.footer-logo{
+ font-size:30px;
+ color:var(--gold);
+ font-weight:900;
+ letter-spacing:3px;
+ margin-bottom:15px;
+}
+
+footer p{
+ color:#aaa18e;
+ font-size:12px;
+ margin:10px;
+}
+
+.footer-line{
+ height:1px;
+ background:#40311b;
+ margin:28px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+ .categories{
+  grid-template-columns:repeat(3,1fr);
+ }
+
+ .products{
+  grid-template-columns:repeat(2,1fr);
+ }
+
+ header{
+  flex-wrap:wrap;
+ }
+
+ nav{
+  gap:15px;
+ }
+
+}
+
+@media(max-width:600px){
+
+ .announcement{
+  font-size:9px;
+  letter-spacing:1px;
+ }
+
+ header{
+  padding:15px 4%;
+  justify-content:center;
+  gap:14px;
+ }
+
+ .logo{
+  width:100%;
+  text-align:center;
+ }
+
+ .search{
+  flex:100%;
+ }
+
+ nav{
+  width:100%;
+  justify-content:center;
+  gap:18px;
+ }
+
+ nav a{font-size:11px}
+
+ .hero{
+  min-height:570px;
+  padding:55px 6%;
+  background-position:58% center;
+ }
+
+ .hero h1{
+  font-size:46px;
+ }
+
+ .hero p{
+  font-size:13px;
+ }
+
+ .benefits{
+  padding:15px 3%;
+  gap:5px;
+ }
+
+ .benefit strong{
+  font-size:9px;
+ }
+
+ .benefit small{
+  font-size:9px;
+ }
+
+ .section{
+  padding:50px 4%;
+ }
+
+ .section-title{
+  font-size:22px;
+ }
+
+ .categories{
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+ }
+
+ .category{
+  min-height:125px;
+ }
+
+ .category-icon{
+  font-size:30px;
+ }
+
+ .products{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+ }
+
+ .product-image{
+  height:140px;
+ }
+
+ .product-info{
+  padding:12px;
+ }
+
+ .product h3{
+  font-size:13px;
+ }
+
+ .toolbar h2{
+  font-size:17px;
+ }
+
+ .toolbar select{
+  font-size:11px;
+  padding:10px;
+ }
+
+ .deal{
+  font-size:9px;
+  padding:11px 5px;
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="announcement">
+ ✦ WELCOME TO SA MART — SHOP SMART. SHOP ROYAL. ✦
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+ <a href="#" class="logo">
+  👑 SA <span>MART</span>
+ </a>
+
+ <div class="search">
+  <input
+   id="searchBox"
+   placeholder="Search luxury products..."
+  >
+  <button onclick="filterProducts()">SEARCH</button>
+ </div>
+
+ <nav>
+  <a href="#">HOME</a>
+  <a href="#categories">CATEGORIES</a>
+  <a href="#products">PRODUCTS</a>
+ </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+ <div class="hero-content">
+
+  <div class="hero-tag">
+   ✦ THE LUXURY SHOPPING EXPERIENCE ✦
+  </div>
+
+  <h1>
+   SHOP SMART.
+   <span>SHOP ROYAL.</span>
+  </h1>
+
+  <p>
+   Discover premium products, explore top brands
+   and find amazing shopping deals — all in one place.
+  </p>
+
+  <a href="#products" class="hero-button">
+   EXPLORE COLLECTION <span>→</span>
+  </a>
+
+ </div>
+
+</section>
+
+<!-- BENEFITS -->
+
+<section class="benefits">
+
+ <div class="benefit">
+  <strong>✦ PREMIUM SELECTION</strong>
+  <small>Explore products from popular brands</small>
+ </div>
+
+ <div class="benefit">
+  <strong>✦ EXCLUSIVE DEALS</strong>
+  <small>Discover exciting offers</small>
+ </div>
+
+ <div class="benefit">
+  <strong>✦ SHOP WITH EASE</strong>
+  <small>Visit trusted shopping partners</small>
+ </div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+
+ <h2 class="section-title">
+  ✦ LUXURY CATEGORIES ✦
+ </h2>
+
+ <p class="section-subtitle">
+  Explore Our World Of Shopping
+ </p>
+
+ <div class="categories">
+
+  <div class="category active"
+   onclick="selectCategory('All',this)">
+   <span class="category-icon">🛍️</span>
+   <strong>ALL PRODUCTS</strong>
+  </div>
+
+  <div class="category"
+   onclick="selectCategory('Electronics',this)">
+   <span class="category-icon">📱</span>
+   <strong>ELECTRONICS</strong>
+  </div>
+
+  <div class="category"
+   onclick="selectCategory('Fashion',this)">
+   <span class="category-icon">👔</span>
+   <strong>FASHION</strong>
+  </div>
+
+  <div class="category"
+   onclick="selectCategory('Home',this)">
+   <span class="category-icon">🏠</span>
+   <strong>HOME & LIVING</strong>
+  </div>
+
+  <div class="category"
+   onclick="selectCategory('Beauty',this)">
+   <span class="category-icon">💎</span>
+   <strong>BEAUTY</strong>
+  </div>
+
+  <div class="category"
+   onclick="selectCategory('Gaming',this)">
+   <span class="category-icon">🎮</span>
+   <strong>GAMING</strong>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section products-section" id="products">
+
+ <div class="toolbar">
+
+  <h2>✦ FEATURED COLLECTION</h2>
+
+  <select id="sortBox" onchange="filterProducts()">
+   <option value="default">Sort Products</option>
+   <option value="az">Name: A to Z</option>
+   <option value="za">Name: Z to A</option>
+  </select>
+
+ </div>
+
+ <div class="products" id="productList">
+
+  <div class="product" data-category="Electronics">
+
+   <div class="product-image">
+    <img
+     src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+     alt="Smart Watch"
+    >
+   </div>
+
+   <div class="product-info">
+    <div class="category-label">ELECTRONICS</div>
+    <h3>Premium Smart Watch</h3>
+    <p class="price">Price Coming Soon</p>
+    <a class="deal disabled" href="javascript:void(0)">
+     DEAL COMING SOON
+    </a>
+   </div>
+
+  </div>
+
+  <div class="product" data-category="Electronics">
+
+   <div class="product-image">
+    <img
+     src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+     alt="Headphones"
+    >
+   </div>
+
+   <div class="product-info">
+    <div class="category-label">ELECTRONICS</div>
+    <h3>Wireless Headphones</h3>
+    <p class="price">Price Coming Soon</p>
+    <a class="deal disabled" href="javascript:void(0)">
+     DEAL COMING SOON
+    </a>
+   </div>
+
+  </div>
+
+  <div class="product" data-category="Fashion">
+
+   <div class="product-image">
+    <img
+     src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+     alt="Sports Shoes"
+    >
+   </div>
+
+   <div class="product-info">
+    <div class="category-label">FASHION</div>
+    <h3>Premium Sports Shoes</h3>
+    <p class="price">Price Coming Soon</p>
+    <a class="deal disabled" href="javascript:void(0)">
+     DEAL COMING SOON
+    </a>
+   </div>
+
+  </div>
+
+  <div class="product" data-category="Electronics">
+
+   <div class="product-image">
+    <img
+     src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500"
+     alt="Camera"
+    >
+   </div>
+
+   <div class="product-info">
+    <div class="category-label">ELECTRONICS</div>
+    <h3>Digital Camera</h3>
+    <p class="price">Price Coming Soon</p>
+    <a class="deal disabled" href="javascript:void(0)">
+     DEAL COMING SOON
+    </a>
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+ <div class="footer-logo">👑 SA MART</div>
+
+ <p>SHOP SMART. SHOP ROYAL.</p>
+
+ <p>
+  India's Premium Affiliate Shopping Marketplace
+ </p>
+
+ <div class="footer-line"></div>
+
+ <p>
+  © 2026 SA MART. All Rights Reserved.
+ </p>
+
+</footer>
+
+<script>
+
+let currentCategory="All";
+
+function selectCategory(category,element){
+
+ currentCategory=category;
+
+ document.querySelectorAll(".category").forEach(item=>{
+  item.classList.remove("active");
+ });
+
+ element.classList.add("active");
+
+ filterProducts();
+}
+
+function filterProducts(){
+
+ const query=document
+  .getElementById("searchBox")
+  .value.toLowerCase();
+
+ const products=[
+  ...document.querySelectorAll(".product")
+ ];
+
+ products.forEach(product=>{
+
+  const name=product
+   .querySelector("h3")
+   .innerText.toLowerCase();
+
+  const category=product.dataset.category;
+
+  const matchName=name.includes(query);
+
+  const matchCategory=
+   currentCategory==="All" ||
+   category===currentCategory;
+
+  product.style.display=
+   matchName && matchCategory ? "block":"none";
+
+ });
+
+ const visible=products.filter(
+  product=>product.style.display!=="none"
+ );
+
+ const sort=document.getElementById("sortBox").value;
+
+ if(sort==="az"){
+  visible.sort((a,b)=>
+   a.querySelector("h3").innerText.localeCompare(
+    b.querySelector("h3").innerText
+   )
+  );
+ }
+
+ if(sort==="za"){
+  visible.sort((a,b)=>
+   b.querySelector("h3").innerText.localeCompare(
+    a.querySelector("h3").innerText
+   )
+  );
+ }
+
+ const list=document.getElementById("productList");
+
+ visible.forEach(product=>list.appendChild(product));
+
+ let empty=document.getElementById("emptyMessage");
+
+ if(visible.length===0){
+
+  if(!empty){
+   empty=document.createElement("div");
+   empty.id="emptyMessage";
+   empty.className="empty";
+   empty.innerText="No products found.";
+   list.appendChild(empty);
+  }
+
+ }else if(empty){
+  empty.remove();
+ }
+
+}
+
+document.getElementById("searchBox")
+ .addEventListener("input",filterProducts);
+
+</script>
+
+</body>
+</html>
